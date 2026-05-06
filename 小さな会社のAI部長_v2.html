@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<title>小さな会社のAI部長 | AI×自動化で業務を仕組み化｜Hiroshi Holdings</title>
+<meta name="description" content="中小企業・個人事業主の手作業業務をAIとGoogle自動化で仕組みに変えます。高額システム不要。初回相談無料。キックボクシングジム向け会員管理システムKB Adminも提供。">
+<meta name="keywords" content="業務自動化,AI導入,中小企業,Google Apps Script,業務効率化,ジム管理システム,ChatGPT活用,自動化コンサルティング">
+<meta property="og:title" content="小さな会社のAI部長 | AI×自動化で業務を仕組み化">
+<meta property="og:description" content="手作業をゼロに近づける。AIとGoogleで、繰り返し業務を自動化します。初回無料相談受付中。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小さな会社のAI部長 | Hiroshi Holdings">
+<meta name="twitter:description" content="中小企業の繰り返し業務をAIで自動化。高額システム不要。">
+<!-- TODO: ドメイン確定後に更新 -->
+<link rel="canonical" href="https://hiroshi-holdings.jp">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#0B3D91',
+        'primary-dark': '#072C6B',
+        'primary-light': '#EAF2FF',
+        accent: '#0EA5E9',
+        'accent-light': '#38BDF8',
+      },
+      fontFamily: {
+        sans: ['Noto Sans JP', 'sans-serif'],
+        mono: ['Montserrat', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+
+<style>
+  /* Hero animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50%     { transform: translateY(-12px); }
+  }
+  .hero-badge   { animation: fadeIn 0.8s ease both; animation-delay: 0.1s; }
+  .hero-h1      { animation: fadeInUp 0.9s ease both; animation-delay: 0.3s; }
+  .hero-sub     { animation: fadeInUp 0.9s ease both; animation-delay: 0.5s; }
+  .hero-btns    { animation: fadeInUp 0.9s ease both; animation-delay: 0.7s; }
+  .hero-stats   { animation: fadeInUp 0.9s ease both; animation-delay: 0.9s; }
+  .hero-float   { animation: float 4s ease-in-out infinite; }
+  .pulse-dot    { animation: pulse-dot 2s infinite; }
+
+  /* Grid bg */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(14,165,233,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,165,233,.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Glow */
+  .glow-btn {
+    box-shadow: 0 0 24px rgba(14,165,233,.45);
+    transition: box-shadow .25s, transform .25s, background .2s;
+  }
+  .glow-btn:hover {
+    box-shadow: 0 0 40px rgba(14,165,233,.65);
+    transform: translateY(-2px);
+  }
+
+  /* Nav link underline */
+  .nav-link {
+    position: relative;
+    padding-bottom: 2px;
+  }
+  .nav-link::after {
+    content:''; position:absolute; bottom:0; left:0;
+    width:0; height:2px; background:#0EA5E9;
+    transition: width .25s;
+  }
+  .nav-link:hover::after { width:100%; }
+
+  /* Card hover */
+  .card-hover {
+    transition: box-shadow .25s, transform .25s;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(11,61,145,.14);
+  }
+
+  /* Hamburger */
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: #0B3D91; border-radius: 2px;
+    transition: transform .3s, opacity .3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: #0EA5E9; border-radius: 4px; }
+</style>
+</head>
+
+<body class="font-sans text-slate-900 bg-white overflow-x-hidden">
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+<header id="header" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#hero" class="font-sans font-black text-primary text-sm md:text-base tracking-tight leading-tight">
+      小さな会社の<span class="text-accent">AI部長</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="#pain"      class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors">お悩み</a>
+      <a href="#services"  class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors">サービス</a>
+      <a href="#works"     class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors">実績</a>
+      <a href="#pricing"   class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors">料金</a>
+      <a href="#contact" class="bg-primary hover:bg-primary-dark text-white text-sm font-bold px-5 py-2 rounded-lg transition-colors">
+        無料相談する
+      </a>
+    </nav>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="hamburger md:hidden flex flex-col gap-[5px] p-2" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-5 py-4 flex flex-col gap-3">
+    <a href="#pain"     class="text-sm font-medium text-slate-700 py-2 border-b border-slate-100" onclick="closeMenu()">お悩み</a>
+    <a href="#services" class="text-sm font-medium text-slate-700 py-2 border-b border-slate-100" onclick="closeMenu()">サービス</a>
+    <a href="#works"    class="text-sm font-medium text-slate-700 py-2 border-b border-slate-100" onclick="closeMenu()">実績</a>
+    <a href="#pricing"  class="text-sm font-medium text-slate-700 py-2 border-b border-slate-100" onclick="closeMenu()">料金</a>
+    <a href="#contact" class="bg-primary text-white text-sm font-bold px-5 py-3 rounded-lg text-center mt-1" onclick="closeMenu()">無料相談する →</a>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden"
+  style="background: linear-gradient(135deg, #060F2A 0%, #0B2454 55%, #0B3D91 100%);">
+
+  <!-- Grid bg -->
+  <div class="grid-bg absolute inset-0"></div>
+
+  <!-- Orb -->
+  <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20"
+    style="background: radial-gradient(circle, #0EA5E9 0%, transparent 70%); pointer-events:none;"></div>
+
+  <!-- BG image overlay -->
+  <div class="absolute inset-0 opacity-10"
+    style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&auto=format&fit=crop'); background-size:cover; background-position:center;">
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-5 py-28 md:py-0 w-full flex flex-col md:flex-row items-center gap-12">
+
+    <!-- Left -->
+    <div class="flex-1 max-w-xl">
+      <div class="hero-badge inline-flex items-center gap-2 bg-accent/10 border border-accent/30 text-accent-light text-xs font-semibold px-4 py-1.5 rounded-full mb-6 tracking-wider">
+        <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-accent-light inline-block"></span>
+        Hiroshi Holdings
+      </div>
+
+      <h1 class="hero-h1 font-black text-white leading-[1.15] tracking-tight mb-5"
+        style="font-size: clamp(2rem, 5vw, 3.5rem);">
+        小さな会社の、<br>面倒な仕事を<br>
+        <span style="background: linear-gradient(90deg, #0EA5E9, #38BDF8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+          自動化する。
+        </span>
+      </h1>
+
+      <p class="hero-sub text-white/70 text-base md:text-lg mb-8 leading-relaxed max-w-lg">
+        高額なシステムは不要。AI × Google で、<br class="hidden md:block">
+        あなたの会社の繰り返し作業を永続する仕組みに変えます。
+      </p>
+
+      <div class="hero-btns flex flex-col sm:flex-row gap-3">
+        <a href="#contact" class="glow-btn bg-accent hover:bg-accent-light text-white font-bold px-7 py-3.5 rounded-xl text-sm text-center">
+          → 無料相談を予約する
+        </a>
+        <a href="#services" class="border border-white/25 hover:border-accent text-white hover:bg-accent/10 font-medium px-7 py-3.5 rounded-xl text-sm text-center transition-all">
+          サービスを見る
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats flex flex-wrap gap-8 mt-10 pt-8 border-t border-white/10">
+        <div>
+          <div class="font-mono font-black text-white text-2xl leading-none">
+            数時間<span class="text-accent">→</span>数分
+          </div>
+          <div class="text-white/50 text-xs mt-1">月次処理の削減実績</div>
+        </div>
+        <div>
+          <div class="font-mono font-black text-white text-2xl leading-none">
+            ¥<span class="text-accent">0</span>〜
+          </div>
+          <div class="text-white/50 text-xs mt-1">初回診断費用</div>
+        </div>
+        <div>
+          <div class="font-mono font-black text-white text-2xl leading-none">
+            Google<span class="text-accent">のみ</span>
+          </div>
+          <div class="text-white/50 text-xs mt-1">高額ソフト不要</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right — floating card -->
+    <div class="hero-float hidden md:block flex-shrink-0">
+      <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-6 w-72 space-y-4">
+        <div class="text-white/60 text-xs font-semibold tracking-widest uppercase">自動化できる業務</div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 bg-white/5 rounded-xl px-4 py-3">
+            <i class="fa-solid fa-file-excel text-accent"></i>
+            <span class="text-white text-sm">月次集計・データ変換</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 rounded-xl px-4 py-3">
+            <i class="fa-solid fa-envelope text-accent"></i>
+            <span class="text-white text-sm">メール自動送信・返信</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 rounded-xl px-4 py-3">
+            <i class="fa-solid fa-receipt text-accent"></i>
+            <span class="text-white text-sm">給与計算・明細出力</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 rounded-xl px-4 py-3">
+            <i class="fa-solid fa-users text-accent"></i>
+            <span class="text-white text-sm">会員・顧客管理</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 rounded-xl px-4 py-3">
+            <i class="fa-solid fa-robot text-accent"></i>
+            <span class="text-white text-sm">AI チャット・問い合わせ対応</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30">
+    <span class="text-xs tracking-widest">SCROLL</span>
+    <div class="w-px h-8 bg-white/20"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PAIN
+═══════════════════════════════════════ -->
+<section id="pain" class="bg-slate-50 py-24 px-5">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-12" data-aos="fade-up">
+      <span class="inline-block bg-primary-light text-primary text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">
+        こんなお悩みありませんか？
+      </span>
+      <h2 class="font-black text-slate-900 leading-snug tracking-tight"
+        style="font-size: clamp(1.6rem, 3vw, 2.4rem);">
+        「毎月同じ作業」に<br>追われていませんか？
+      </h2>
+      <p class="text-slate-500 mt-3 max-w-md">
+        忙しいのに、なぜか前に進んでいる気がしない。その正体は「繰り返し業務」です。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+      <div class="card-hover bg-white rounded-2xl p-6 flex gap-4 border border-slate-200" data-aos="fade-up" data-aos-delay="0">
+        <div class="w-11 h-11 flex-shrink-0 bg-primary-light rounded-xl flex items-center justify-center text-xl">📊</div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm mb-1">毎月の集計が手作業</div>
+          <div class="text-slate-500 text-sm leading-relaxed">同じデータを何度もコピー＆ペーストしている</div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-6 flex gap-4 border border-slate-200" data-aos="fade-up" data-aos-delay="60">
+        <div class="w-11 h-11 flex-shrink-0 bg-primary-light rounded-xl flex items-center justify-center text-xl">✉️</div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm mb-1">連絡・リマインダーが漏れる</div>
+          <div class="text-slate-500 text-sm leading-relaxed">フォローアップを手動で送って、それでも抜けが出る</div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-6 flex gap-4 border border-slate-200" data-aos="fade-up" data-aos-delay="120">
+        <div class="w-11 h-11 flex-shrink-0 bg-primary-light rounded-xl flex items-center justify-center text-xl">💰</div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm mb-1">既製ソフトが高すぎる</div>
+          <div class="text-slate-500 text-sm leading-relaxed">月額数万円のシステムは中小企業には導入しにくい</div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-6 flex gap-4 border border-slate-200" data-aos="fade-up" data-aos-delay="0">
+        <div class="w-11 h-11 flex-shrink-0 bg-primary-light rounded-xl flex items-center justify-center text-xl">🥊</div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm mb-1">ジムの管理が煩雑</div>
+          <div class="text-slate-500 text-sm leading-relaxed">Excelや紙で会員・月謝を管理して未払いを見落とすことがある</div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-6 flex gap-4 border border-slate-200" data-aos="fade-up" data-aos-delay="60">
+        <div class="w-11 h-11 flex-shrink-0 bg-primary-light rounded-xl flex items-center justify-center text-xl">🤖</div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm mb-1">AIを使いたいが方法がわからない</div>
+          <div class="text-slate-500 text-sm leading-relaxed">ChatGPTは知っているが業務フローへの組み込み方が不明</div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-6 flex gap-4 border border-slate-200" data-aos="fade-up" data-aos-delay="120">
+        <div class="w-11 h-11 flex-shrink-0 bg-primary-light rounded-xl flex items-center justify-center text-xl">⏰</div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm mb-1">本業に集中できない</div>
+          <div class="text-slate-500 text-sm leading-relaxed">事務・管理作業に時間を取られ、売上につながる仕事ができない</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA inline -->
+    <div class="mt-12 text-center" data-aos="fade-up">
+      <p class="text-slate-500 text-sm mb-4">どれか一つでも当てはまったら、まず話してみてください。</p>
+      <a href="#contact" class="inline-block bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3.5 rounded-xl text-sm transition-colors">
+        無料で相談してみる →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════ -->
+<section id="services" class="bg-white py-24 px-5">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-12" data-aos="fade-up">
+      <span class="inline-block bg-primary-light text-primary text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">SERVICE</span>
+      <h2 class="font-black text-slate-900 leading-snug tracking-tight"
+        style="font-size: clamp(1.6rem, 3vw, 2.4rem);">
+        2つのサービスで、<br>業務をスマートに。
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Service 1 -->
+      <div class="card-hover rounded-2xl border-2 border-primary p-8 relative overflow-hidden"
+        style="background: linear-gradient(135deg, #EAF2FF 0%, #F0F7FF 100%);"
+        data-aos="fade-right">
+        <div class="absolute top-0 right-0 w-32 h-32 rounded-full opacity-10"
+          style="background: radial-gradient(circle, #0EA5E9, transparent); transform: translate(30%, -30%);"></div>
+        <div class="relative">
+          <div class="text-xs font-bold text-primary tracking-widest uppercase mb-4">柱 1</div>
+          <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-5">
+            <i class="fa-solid fa-gear text-white text-xl"></i>
+          </div>
+          <h3 class="font-black text-slate-900 text-xl leading-snug mb-2">
+            業務効率化・<br>自動化コンサルティング
+          </h3>
+          <p class="text-slate-500 text-sm mb-6 pb-6 border-b border-slate-200">
+            手作業でやっている繰り返し業務を、AIと自動化で<strong class="text-slate-700">仕組みに変えます。</strong>
+          </p>
+          <ul class="space-y-2.5 mb-8">
+            <li class="flex gap-2.5 items-start text-sm text-slate-700">
+              <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+              業務フロー診断（自動化できる箇所を特定）
+            </li>
+            <li class="flex gap-2.5 items-start text-sm text-slate-700">
+              <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+              Google スプレッドシート・Gmail・カレンダー連携
+            </li>
+            <li class="flex gap-2.5 items-start text-sm text-slate-700">
+              <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+              ChatGPT・Claude などの AI 導入支援・実装
+            </li>
+            <li class="flex gap-2.5 items-start text-sm text-slate-700">
+              <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+              給与・労務計算の自動化
+            </li>
+            <li class="flex gap-2.5 items-start text-sm text-slate-700">
+              <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+              定期レポート自動送信・メール自動返信
+            </li>
+          </ul>
+          <div class="text-xs text-slate-500 font-medium">
+            開発費 <strong class="text-primary text-sm">¥50,000〜</strong>　月次サポート <strong class="text-primary text-sm">¥10,000〜/月</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="card-hover rounded-2xl border border-slate-200 p-8"
+        data-aos="fade-left">
+        <div class="text-xs font-bold text-primary tracking-widest uppercase mb-4">柱 2</div>
+        <div class="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center mb-5">
+          <i class="fa-solid fa-dumbbell text-white text-lg"></i>
+        </div>
+        <h3 class="font-black text-slate-900 text-xl leading-snug mb-2">
+          KB Admin<br>ジム会員管理システム
+        </h3>
+        <p class="text-slate-500 text-sm mb-6 pb-6 border-b border-slate-200">
+          月謝・会員・コーチ管理を<strong class="text-slate-700">スマホひとつで完結。</strong><br>
+          インフラ費用はほぼ月額 0 円。
+        </p>
+        <ul class="space-y-2.5 mb-8">
+          <li class="flex gap-2.5 items-start text-sm text-slate-700">
+            <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+            会員情報・入会日・ステータス一覧管理
+          </li>
+          <li class="flex gap-2.5 items-start text-sm text-slate-700">
+            <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+            月謝支払い状況・未払いアラート
+          </li>
+          <li class="flex gap-2.5 items-start text-sm text-slate-700">
+            <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+            コーチ情報・担当クラス管理
+          </li>
+          <li class="flex gap-2.5 items-start text-sm text-slate-700">
+            <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+            出席記録・フォローリスト
+          </li>
+          <li class="flex gap-2.5 items-start text-sm text-slate-700">
+            <i class="fa-solid fa-circle-check text-accent mt-0.5 flex-shrink-0"></i>
+            スマホ対応 Web アプリ・複数店舗一元管理
+          </li>
+        </ul>
+        <div class="text-xs text-slate-500 font-medium">
+          初期導入 <strong class="text-primary text-sm">¥50,000〜</strong>　月額サポート <strong class="text-primary text-sm">¥5,000〜/月</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     WORKS
+═══════════════════════════════════════ -->
+<section id="works" class="py-24 px-5 bg-slate-50">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-12" data-aos="fade-up">
+      <span class="inline-block bg-primary-light text-primary text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">WORKS</span>
+      <h2 class="font-black text-slate-900 leading-snug tracking-tight"
+        style="font-size: clamp(1.6rem, 3vw, 2.4rem);">導入実績</h2>
+      <p class="text-slate-500 mt-3">自動化を実現したクライアントの事例です。</p>
+    </div>
+
+    <!-- Image banner -->
+    <div class="relative rounded-2xl overflow-hidden mb-8 h-48 md:h-60" data-aos="zoom-in">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop"
+        alt="業務自動化・データ分析のイメージ" class="w-full h-full object-cover">
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(11,61,145,.85) 0%, rgba(11,61,145,.3) 100%);"></div>
+      <div class="absolute inset-0 flex items-center px-8 md:px-12">
+        <div>
+          <div class="text-accent text-xs font-bold tracking-widest uppercase mb-2">AUTOMATION RESULTS</div>
+          <div class="text-white font-black text-2xl md:text-3xl">繰り返し業務を、<br>永続する仕組みへ。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+
+      <!-- ================================================================
+           WORKS カード
+           実績が増えたら UPDATE_LOG.md のテンプレートを参照して追加する
+           事業問わず（AI consulting / KB Admin / SNS 全て）ここに追記
+           ================================================================ -->
+
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-200" data-aos="zoom-in" data-aos-delay="0">
+        <div class="text-xs font-bold text-accent tracking-widest uppercase mb-3">藤田さん / 会計事務所</div>
+        <h4 class="font-bold text-slate-900 mb-4">JDL会計データ変換・集計の自動化</h4>
+        <div class="flex items-center gap-2 flex-wrap mb-4">
+          <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">手動変換</span>
+          <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+          <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">スプレッドシート</span>
+          <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+          <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">自動出力</span>
+        </div>
+        <div class="bg-primary-light rounded-xl px-4 py-3 text-sm text-primary font-semibold">
+          <i class="fa-solid fa-chart-line mr-1.5"></i>
+          月次処理が数時間 → 数分に短縮
+        </div>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-200" data-aos="zoom-in" data-aos-delay="80">
+        <div class="text-xs font-bold text-accent tracking-widest uppercase mb-3">RIN / サービス業</div>
+        <h4 class="font-bold text-slate-900 mb-4">スタッフへの進捗リマインダー自動送信</h4>
+        <div class="flex items-center gap-2 flex-wrap mb-4">
+          <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">手動LINE送信</span>
+          <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+          <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">自動スケジュール</span>
+          <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+          <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">全員へ自動配信</span>
+        </div>
+        <div class="bg-primary-light rounded-xl px-4 py-3 text-sm text-primary font-semibold">
+          <i class="fa-solid fa-chart-line mr-1.5"></i>
+          フォロー漏れゼロ・管理工数を大幅削減
+        </div>
+      </div>
+
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between" data-aos="zoom-in" data-aos-delay="160">
+        <div>
+          <div class="text-xs font-bold text-accent tracking-widest uppercase mb-3">あなたの会社</div>
+          <h4 class="font-bold text-slate-900 mb-4">次の事例はあなたかもしれません</h4>
+          <div class="flex items-center gap-2 flex-wrap mb-4">
+            <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">現状の業務</span>
+            <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+            <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">無料診断</span>
+            <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+            <span class="bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-md font-medium">自動化完了</span>
+          </div>
+        </div>
+        <a href="#contact" class="block bg-primary text-white text-sm font-bold text-center py-3 rounded-xl hover:bg-primary-dark transition-colors">
+          まず相談してみる →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     STRENGTHS
+═══════════════════════════════════════ -->
+<section id="strengths" class="py-24 px-5" style="background: #060F2A;">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-12" data-aos="fade-up">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4 border border-accent/30 text-accent-light"
+        style="background: rgba(14,165,233,.1);">WHY US</span>
+      <h2 class="font-black text-white leading-snug tracking-tight"
+        style="font-size: clamp(1.6rem, 3vw, 2.4rem);">選ばれる 5 つの理由</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+      <div class="border border-white/10 rounded-2xl p-6 hover:border-accent/50 hover:bg-accent/5 transition-all" data-aos="fade-up" data-aos-delay="0">
+        <div class="font-mono font-black text-4xl text-accent opacity-40 leading-none mb-4">01</div>
+        <div class="font-bold text-white text-sm mb-2">低コストで<br>始められる</div>
+        <div class="text-white/40 text-xs leading-relaxed">高額な開発費は不要。Googleサービスベースで初期投資を最小化。</div>
+      </div>
+
+      <div class="border border-white/10 rounded-2xl p-6 hover:border-accent/50 hover:bg-accent/5 transition-all" data-aos="fade-up" data-aos-delay="60">
+        <div class="font-mono font-black text-4xl text-accent opacity-40 leading-none mb-4">02</div>
+        <div class="font-bold text-white text-sm mb-2">小規模ビジネス<br>に特化</div>
+        <div class="text-white/40 text-xs leading-relaxed">大企業向けではなく、スモールビジネスの現場目線で設計。</div>
+      </div>
+
+      <div class="border border-white/10 rounded-2xl p-6 hover:border-accent/50 hover:bg-accent/5 transition-all" data-aos="fade-up" data-aos-delay="120">
+        <div class="font-mono font-black text-4xl text-accent opacity-40 leading-none mb-4">03</div>
+        <div class="font-bold text-white text-sm mb-2">AIを実務で<br>使いこなす</div>
+        <div class="text-white/40 text-xs leading-relaxed">ChatGPT・Claudeを業務フローに組み込む実装力があります。</div>
+      </div>
+
+      <div class="border border-white/10 rounded-2xl p-6 hover:border-accent/50 hover:bg-accent/5 transition-all" data-aos="fade-up" data-aos-delay="180">
+        <div class="font-mono font-black text-4xl text-accent opacity-40 leading-none mb-4">04</div>
+        <div class="font-bold text-white text-sm mb-2">スピード<br>導入</div>
+        <div class="text-white/40 text-xs leading-relaxed">大手SIerのような長期プロジェクトにならない、迅速な対応。</div>
+      </div>
+
+      <div class="border border-white/10 rounded-2xl p-6 hover:border-accent/50 hover:bg-accent/5 transition-all" data-aos="fade-up" data-aos-delay="240">
+        <div class="font-mono font-black text-4xl text-accent opacity-40 leading-none mb-4">05</div>
+        <div class="font-bold text-white text-sm mb-2">現場を<br>知っている</div>
+        <div class="text-white/40 text-xs leading-relaxed">キックボクシング業界の実務経験あり。現場感覚で設計。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PRICING
+═══════════════════════════════════════ -->
+<section id="pricing" class="bg-white py-24 px-5">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="mb-12 text-center" data-aos="fade-up">
+      <span class="inline-block bg-primary-light text-primary text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">PRICING</span>
+      <h2 class="font-black text-slate-900 leading-snug tracking-tight"
+        style="font-size: clamp(1.6rem, 3vw, 2.4rem);">料金の目安</h2>
+      <p class="text-slate-500 mt-3">ご状況に合わせて柔軟に対応します。まずはご相談ください。</p>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200" data-aos="fade-up">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-primary text-white">
+            <th class="text-left px-6 py-4 font-bold">サービス内容</th>
+            <th class="text-left px-6 py-4 font-bold">目安料金</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- PRICING 行 — 料金改定時はここを編集 -->
+          <tr class="border-b border-slate-100">
+            <td class="px-6 py-4 text-slate-700">業務フロー診断（初回）</td>
+            <td class="px-6 py-4 font-bold text-primary">無料〜¥30,000</td>
+          </tr>
+          <tr class="bg-slate-50 border-b border-slate-100">
+            <td class="px-6 py-4 text-slate-700">自動化ツール開発（スポット）</td>
+            <td class="px-6 py-4 font-bold text-primary">¥50,000〜</td>
+          </tr>
+          <tr class="border-b border-slate-100">
+            <td class="px-6 py-4 text-slate-700">月次サポート（保守・改善）</td>
+            <td class="px-6 py-4 font-bold text-primary">¥10,000〜/月</td>
+          </tr>
+          <tr class="bg-slate-50 border-b border-slate-100">
+            <td class="px-6 py-4 text-slate-700">KB Admin 初期導入</td>
+            <td class="px-6 py-4 font-bold text-primary">¥50,000〜</td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4 text-slate-700">KB Admin 月額サポート</td>
+            <td class="px-6 py-4 font-bold text-primary">¥5,000〜/月</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-center text-slate-400 text-xs mt-4">※ 上記は目安です。規模・内容によって変動します。お見積りは無料です。</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════ -->
+<section id="contact" class="py-24 px-5" style="background: linear-gradient(135deg, #0B3D91 0%, #060F2A 100%);">
+  <div class="max-w-2xl mx-auto text-center">
+
+    <div data-aos="fade-up">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4 border border-accent/30 text-accent-light"
+        style="background: rgba(14,165,233,.1);">CONTACT</span>
+      <h2 class="font-black text-white leading-snug tracking-tight mb-4"
+        style="font-size: clamp(1.6rem, 3vw, 2.4rem);">
+        まず、無料で相談する
+      </h2>
+      <p class="text-white/60 mb-10 leading-relaxed">
+        「こんなこと頼めるの？」という段階でも大歓迎。<br>
+        あなたの業務の悩みを聞かせてください。
+      </p>
+    </div>
+
+    <!-- TODO: action属性に Formspree 等の送信先URLを設定してください -->
+    <!-- 例: action="https://formspree.io/f/YOUR_FORM_ID" method="POST" -->
+    <form class="text-left space-y-4" onsubmit="handleSubmit(event)" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-white/70 text-xs font-semibold mb-1.5">お名前 *</label>
+          <input type="text" required placeholder="山田 太郎"
+            class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white/15 transition-all font-sans">
+        </div>
+        <div>
+          <label class="block text-white/70 text-xs font-semibold mb-1.5">会社名・屋号</label>
+          <input type="text" placeholder="株式会社〇〇"
+            class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white/15 transition-all font-sans">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-white/70 text-xs font-semibold mb-1.5">メールアドレス *</label>
+        <!-- TODO: 受信メールアドレスをフォーム設定に追加してください -->
+        <input type="email" required placeholder="your@email.com"
+          class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white/15 transition-all font-sans">
+      </div>
+
+      <div>
+        <label class="block text-white/70 text-xs font-semibold mb-1.5">ご相談内容</label>
+        <textarea rows="4" placeholder="例：毎月の給与計算を自動化したい／ジムの会員管理を改善したい　など、どんな小さなことでもお気軽に。"
+          class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent focus:bg-white/15 transition-all font-sans resize-none"></textarea>
+      </div>
+
+      <div class="text-center pt-2">
+        <button type="submit" id="submit-btn"
+          class="glow-btn bg-accent text-white font-bold px-12 py-4 rounded-xl text-sm w-full sm:w-auto">
+          送信する →
+        </button>
+      </div>
+
+    </form>
+
+    <!-- SNS Links -->
+    <div class="mt-10 flex justify-center gap-5" data-aos="fade-up">
+      <!-- TODO: 各SNSの実際のURLに変更してください -->
+      <a href="#" class="text-white/40 hover:text-white transition-colors text-xs">
+        <i class="fa-brands fa-x-twitter text-lg block mb-1 text-center"></i>X / Twitter
+      </a>
+      <a href="#" class="text-white/40 hover:text-white transition-colors text-xs">
+        <i class="fa-brands fa-instagram text-lg block mb-1 text-center"></i>Instagram
+      </a>
+      <a href="#" class="text-white/40 hover:text-white transition-colors text-xs">
+        <i class="fa-brands fa-line text-lg block mb-1 text-center"></i>LINE
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer class="bg-slate-950 text-white/40 text-center py-8 px-5">
+  <div class="max-w-6xl mx-auto">
+    <div class="font-black text-white/80 text-sm mb-2">
+      小さな会社のAI部長 | Hiroshi Holdings
+    </div>
+    <div class="flex justify-center gap-6 text-xs mb-4">
+      <a href="#pain"     class="hover:text-white transition-colors">お悩み</a>
+      <a href="#services" class="hover:text-white transition-colors">サービス</a>
+      <a href="#works"    class="hover:text-white transition-colors">実績</a>
+      <a href="#pricing"  class="hover:text-white transition-colors">料金</a>
+      <a href="#contact"  class="hover:text-white transition-colors">お問い合わせ</a>
+    </div>
+    <p class="text-xs">© 2025 Hiroshi Holdings. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════ -->
+<script>
+// ── AOS Init ──
+AOS.init({
+  duration: 700,
+  easing: 'ease-out-cubic',
+  once: true,
+  offset: 60,
+});
+
+// ── Hamburger Menu ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('hidden');
+});
+
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.add('hidden');
+}
+
+// ── Smooth Scroll (SPA-style) ──
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+    const headerHeight = 64;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+    window.scrollTo({ top, behavior: 'smooth' });
+    history.pushState(null, '', this.getAttribute('href'));
+  });
+});
+
+// ── Header shadow on scroll ──
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('shadow-lg', window.scrollY > 10);
+});
+
+// ── Form submit (placeholder) ──
+// TODO: Formspree等の実際の送信先に差し替えてください
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = '✓ 送信しました！追ってご連絡します。';
+  btn.style.background = '#10B981';
+  btn.style.boxShadow = '0 0 24px rgba(16,185,129,.4)';
+  btn.disabled = true;
+}
+</script>
+
+</body>
+</html>
